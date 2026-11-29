@@ -63,7 +63,7 @@ The current eight groups hold 27 destinations. Me comes first, at the top left, 
 Links, and Accounts. Translations holds the translated works: Albatross Koukairoku, Black Sheep
 Town, and Omniscient Reader’s Viewpoint. In Mathematics, Erdős 1016 & Graph Theory stands for the three
 tours of the Erdős site and opens their list page. Games includes the playable NDB Idle, authored Puzzles,
-Baba Is You, NGU Idle, Box Logic, and the Better 1.12.2 Minecraft mod. Agents holds the guidance for agent work: MTL Guide, Style
+Baba Is You, NGU Idle, Box Logic, the Better 1.12.2 Minecraft mod, and the Borderlands 2 Armory. Agents holds the guidance for agent work: MTL Guide, Style
 Library, Skills, and Site Theme. Tools keeps the solvers, Gazetteer, and Readers. Art comes last, at the
 bottom right, and holds AI Painting under one sweep of a brush. Category metadata
 is generated from the labels, not a fixed list of the original categories.

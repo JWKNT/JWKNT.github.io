@@ -26,8 +26,7 @@
   {
     "id": "data", "label": "Data", "mark": "constellation",
     "pages": [
-      { "id": "mystery-report", "label": "Mystery Consensus", "href": "/mystery-report/" },
-      { "id": "bl2", "label": "Borderlands 2 Armory", "href": "/bl2/" }
+      { "id": "mystery-report", "label": "Mystery Consensus", "href": "/mystery-report/" }
     ]
   },
   {
@@ -57,7 +56,8 @@
       { "id": "omnifactory", "label": "Omnifactory", "href": "/omnifactory/" },
       { "id": "ngu-idle-dashboard", "label": "NGU Idle", "href": "/ngu-idle-dashboard/" },
       { "id": "box-puzzles", "label": "Box Logic", "href": "/box-puzzles/" },
-      { "id": "better-minecraft-1-12-2", "label": "Better 1.12.2", "href": "/better-minecraft-1-12-2/" }
+      { "id": "better-minecraft-1-12-2", "label": "Better 1.12.2", "href": "/better-minecraft-1-12-2/" },
+      { "id": "bl2", "label": "Borderlands 2 Armory", "href": "/bl2/" }
     ]
   },
   {

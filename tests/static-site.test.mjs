@@ -241,10 +241,11 @@ test('Me comes first under an abstract mark and holds the personal pages', () =>
   assert.match(index, /class="type-study study-whorl" aria-hidden="true"><svg class="whorl-study" aria-hidden="true" focusable="false"/);
 });
 
-test('NGU Idle and Box Logic are games, and Gazetteer is a tool', () => {
+test('NGU Idle, Box Logic and the Borderlands 2 Armory are games, and Gazetteer is a tool', () => {
   const owner = id => categories.find(category => category.pages.some(page => page.id === id)).id;
   assert.equal(owner('ngu-idle-dashboard'), 'games');
   assert.equal(owner('box-puzzles'), 'games');
+  assert.equal(owner('bl2'), 'games');
   assert.equal(owner('gazetteer'), 'tools');
 });
 
