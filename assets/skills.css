@@ -12,8 +12,7 @@
 }
 
 .skills-intro { grid-column: 2; grid-row: 1; padding-bottom: 1.75rem; }
-.skills-intro .lede { margin: 0; }
-.skills-meta { margin: .4rem 0 0; color: var(--muted); font: var(--text-ui)/1.5 var(--ui, var(--serif)); }
+.skills-meta { margin: 0; color: var(--muted); font: var(--text-ui)/1.5 var(--ui, var(--serif)); }
 .skills-meta a { color: var(--muted-strong); }
 
 .skills-index {

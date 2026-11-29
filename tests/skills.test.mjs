@@ -71,7 +71,8 @@ test('the page lists every skill in catalog order with its source and contents l
   assert.match(html, /<p class="skill-description">Use jehlp-alpha\.<\/p>/);
   assert.match(html, /<p>Read the first file\. Wrap this line\.<\/p>/);
   assert.doesNotMatch(html, /<h[1-6][^>]*># jehlp/);
-  assert.match(html, /<p class="skills-meta">3 skills · /);
+  assert.match(html, /<p class="skills-meta"><a href="[^"]+SKILLS\.md">Catalog and installation/);
+  assert.doesNotMatch(html, /class="lede"/);
   assert.equal(renderSkillsPage(fixtures()), html, 'Rendering is deterministic.');
 });
 
