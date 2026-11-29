@@ -46,7 +46,6 @@ function fixture() {
     selections: [[1, 0, 0, 1, 4, 5, 2007, 3, 0]],
     axes: [{ label: 'Ambition', short: 'Ambition' }],
   };
-  sources.set('/mystery-report/data/v3/consensus-data.js', `window.MYSTERY_CONSENSUS_DATASETS.v3=${JSON.stringify(dataset)};`);
   sources.set('/mystery-report/data/consensus-data.js', `window.MYSTERY_CONSENSUS_DATASETS.v4=${JSON.stringify(dataset)};`);
   sources.set('/profile/data/profile-data.js', `window.PROFILE_DATA=${JSON.stringify({
     ancestry: { total: { name: 'European', color: 'rgb(1,2,3)' }, broad: [], detailed: [], regionalSignals: [], versionHistory: { comparison: [] }, timeline: [], timelineScale: [], paintings: {} },
@@ -68,7 +67,7 @@ test('all public adapters preserve body text and canonical supported routes', as
     return sources.get(path);
   };
   const result = await collectDynamicRecords({ getJSON: async path => read(path), getText: async path => read(path), addRecord: async record => records.push(record) });
-  assert.equal(records.length, 14);
+  assert.equal(records.length, 13);
   assert.deepEqual(result.htmlPaths, ['/puzzles/a-38-000tos/']);
   const passage = records.find(record => record.url === '/black-sheep-town/?chapter=A8#line-a8-0014');
   assert.ok(passage, 'Keep the exact source line ID, including lowercase and padding');
@@ -79,7 +78,7 @@ test('all public adapters preserve body text and canonical supported routes', as
   assert.equal(result.coverage['black-sheep-town'].unreachableGlossaryVersions, 1);
   assert.doesNotMatch(records.map(record => record.content).join('\n'), /unreachable glossary|private-implementation-id|rgb\(/);
   assert.ok(records.find(record => record.url === '/bl2/#bad-touch').content.includes('Tip-jar acquisition'));
-  for (const version of ['v1', 'v2']) assert.match(records.find(record => record.url === `/mystery-report/?dataset=${version}#results`).content, /Selection-only title/);
+  assert.match(records.find(record => record.url === '/mystery-report/#results').content, /Selection-only title/);
   assert.ok(records.find(record => record.url === '/profile/#reports').content.includes('Public body copy'));
   assert.ok(records.every(record => record.url.startsWith('/')));
   assert.ok(requested.every(path => !/raw_agents|aggregate|methodology|audit|api\/state|github/.test(path)));
