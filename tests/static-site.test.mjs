@@ -191,6 +191,7 @@ test('Mathematics has an abstract category mark and plain Erdős and Cookie Clic
   assert.deepEqual(mathematics.pages, [
     { id: 'erdos1016', label: 'Erdős 1016 & Graph Theory', href: '/erdos1016/', open: '/erdos1016/graph-theory/' },
     { id: 'ai-math', label: 'AI Math Results', href: '/ai-math/' },
+    { id: 'notes', label: 'Riemann Hypothesis Notes', href: '/notes/', open: '/notes/rh/' },
     { id: 'cookie-clicker', label: 'Cookie Clicker', href: '/cookie-clicker/' },
   ]);
   assert.ok(!categories.find(category => category.id === 'translations').pages.some(page => page.id === 'erdos1016'));
