@@ -147,26 +147,17 @@ body { margin: 0; }
 .study-parentheses .glyph-c { left: 51.2px; color: var(--atlas-faint); transform: rotate(15deg); }
 .study-parentheses i { top: 3.3em; left: 3.2em; }
 .study-parentheses::after { content: ''; position: absolute; width: 6em; height: 1px; background: var(--atlas-faint); top: 6.85em; left: .4em; transform: rotate(-14deg); }
-.study-constellation .glyph { font-size: 115.2px; letter-spacing: -.05em; left: 3.2px; }
-.study-constellation .glyph-a { top: -16px; }
-.study-constellation .glyph-b { top: 24px; left: 32px; color: var(--atlas-faint); transform: rotate(180deg); }
-.study-constellation i { top: 4.1em; left: 2.7em; }
-.study-constellation::after { content: ''; position: absolute; width: 6.3em; height: 1px; background: var(--atlas-faint); left: .2em; top: 4em; transform: rotate(-57deg); }
-.study-asterisk .glyph-a, .study-asterisk .glyph-c { font-size: 108.8px; top: -9.6px; }
-.study-asterisk .glyph-a { left: -4px; transform: rotate(12deg); }
-.study-asterisk .glyph-c { left: 72.8px; color: var(--atlas-faint); transform: rotate(-12deg); }
-.study-asterisk .glyph-b { top: 18.4px; left: 27.2px; font-size: 108.8px; transform: rotate(15deg); }
-.study-asterisk i { top: 6.8em; left: 2.6em; }
+.punctuation-study { position:absolute; width:7em; height:7em; top:.1em; left:.2em; }
+.study-echo { color:var(--atlas-faint); }
+.study-constellation i { top:3.55em; left:3.53em; }
+.study-asterisk i { top:6.05em; left:3.1em; }
 .study-section .glyph { font-size: 132.8px; top: -9.6px; }
 .study-section .glyph-a { left: 16px; transform: rotate(-15deg); z-index: 1; }
 .study-section .glyph-b { left: 35.2px; color: var(--atlas-faint); transform: rotate(165deg); z-index: 0; }
 .study-section i { top: 6.8em; left: 5.8em; }
 .study-continuum .continuum-study { position: absolute; width: 7em; height: 7em; top: .1em; left: .2em; }
 .continuum-guide, .continuum-echo { color: var(--atlas-faint); }
-.study-chevrons .glyph { font-size: 166px; top: -40px; }
-.study-chevrons .glyph-a { left: 0; transform: rotate(-12deg); }
-.study-chevrons .glyph-b { left: 39px; color: var(--atlas-faint); transform: rotate(-12deg); }
-.study-chevrons i { top: 6.3em; left: 4.9em; }
+.study-chevrons i { top:3.25em; left:4.78em; }
 /* An open loop resolves into one straight stroke; the point marks its end. */
 .study-spiral .spiral-study { position: absolute; width: 7em; height: 7em; top: .1em; left: .2em; }
 .spiral-echo { color: var(--atlas-faint); }
@@ -362,4 +353,21 @@ button.site-search > .search-label { display: none; }
   #site-counts button:focus-visible { outline-offset: -2px; }
   .search-results li { grid-template-columns: 9rem minmax(0, 1fr); column-gap: 1.5rem; }
   .search-results { margin-top: .65rem; }
+}
+
+/* Treat the margin of a search result like the masthead on the source page. */
+@container atlas (min-width: 52rem) {
+  .search-result-site.with-mark::before {
+    content:"";
+    display:block;
+    width:1.75rem;
+    height:1.75rem;
+    margin:0 0 .45rem;
+    background:var(--ink);
+    mask:var(--result-mark) center/contain no-repeat;
+  }
+  .search-result-link { text-decoration:none; text-wrap:pretty; }
+  .search-result-link:is(:hover,:focus-visible) { color:var(--atlas-accent); text-decoration:underline; text-underline-offset:.18em; }
+  .search-results li:has(a:is(:hover,:focus-visible)) .with-mark::before { background:var(--atlas-accent); }
+  .search-excerpt mark { text-decoration:none; background:var(--mark); font-weight:inherit; }
 }

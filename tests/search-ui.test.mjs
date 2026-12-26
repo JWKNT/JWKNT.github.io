@@ -46,6 +46,7 @@ test('Slash/Escape, empty state and focus restoration preserve directory disclos
     for (const selector of ['.site-intro', '.atlas-rule', '#directory']) assert.equal(t.$(selector).hidden, true, `results take the place of ${selector}`);
     assert.equal(t.$('#search-results a').getAttribute('href'), '/readers/the-cat/#story/p-021');
     assert.equal(t.$('#search-results img'), null);
+    assert.ok(t.$('.search-result-site').style.getPropertyValue('--result-mark').includes('/site-theme/v2/marks/readers.png'));
     assert.match(t.$('#search-results').textContent, /<img onerror=evil>/);
     t.$('#page-query').dispatchEvent(new t.window.KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
     assert.equal(t.document.activeElement, t.$('#search-results a'));

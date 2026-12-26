@@ -104,6 +104,17 @@ function excerpt(html) {
   }
   return p;
 }
+// Derive decorative sources from the authored directory, never a result URL
+// or snippet. Some sites keep their marks beside their own assets.
+const resultMarks = new Map();
+for (const entry of directory.querySelectorAll('li[data-project]')) {
+  const id = entry.dataset.project;
+  if (id === 'ndb-idle') continue;
+  const shared = id === 'accounts' ? 'home' : id === 'skills' ? 'site-theme' : id;
+  const src = ['erdos1016', 'cookie-clicker', 'gazetteer'].includes(id)
+    ? `/${id}/assets/mark.png` : `/site-theme/v2/marks/${shared}.png`;
+  resultMarks.set(entry.textContent.trim(), src);
+}
 function resultRow(result) {
   const path = safeResultURL(result.url, location.origin);
   if (!path) return null;
@@ -111,6 +122,11 @@ function resultRow(result) {
   const a = document.createElement('a'); a.href = path; a.className = 'search-result-link';
   a.textContent = result.meta.title || path;
   const meta = document.createElement('p'); meta.className = 'search-result-site'; meta.textContent = result.meta.site || '';
+  const mark = resultMarks.get(meta.textContent);
+  if (mark) {
+    meta.classList.add('with-mark');
+    meta.style.setProperty('--result-mark', `url("${mark}")`);
+  }
   li.append(meta, a, excerpt(result.excerpt));
   return li;
 }

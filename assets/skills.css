@@ -82,6 +82,22 @@ h3.skills-index-label { margin-top: 1.4rem; }
   }
   .skills-index .skill-prefix { display: none; }
   .skill-source { color: var(--blue); }
+  .skills-list { counter-reset: chapter; }
+  .skill:not(.skill--shared) .skill-name::before {
+    counter-increment: chapter;
+    content: counter(chapter, decimal-leading-zero) / "";
+    margin-right: .85rem;
+    color: var(--blue);
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+  .skill-description {
+    padding-left: 1rem;
+    border-left: 2px solid var(--blue);
+    margin-block: 1.1rem 1.35rem;
+    text-align: start;
+  }
 }
 
 /* Contents precede the skills at a reading measure. */
