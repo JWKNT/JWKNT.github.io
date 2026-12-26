@@ -10,6 +10,7 @@ const page = [document.querySelector('.site-intro'), document.querySelector('.at
 const panel = document.querySelector('#search-panel');
 const list = document.querySelector('#search-results');
 const siteSelect = document.querySelector('#search-site');
+const counts = document.querySelector('#site-counts');
 const more = document.querySelector('#search-more');
 const retry = document.querySelector('#search-retry');
 const hint = document.querySelector('#search-hint');
@@ -30,6 +31,8 @@ function loadEngine(query) {
         await engine.destroy();
         return { search: async () => ({ results: [] }) };
       }
+      // Totals are optional. A missing filter file must not block ordinary search.
+      if (engine.filters) await engine.filters().catch(() => {});
       return engine;
     }).catch(error => { enginePromises.delete(language); throw error; });
     enginePromises.set(language, promise);
@@ -59,6 +62,7 @@ function idle() {
   clearTimeout(timer);
   matches = []; shown = 0;
   list.replaceChildren(); more.hidden = true; retry.hidden = true;
+  counts.hidden = true;
   status.textContent = ''; setBusy(false);
   showPage(true);
   hint.hidden = false;
@@ -126,6 +130,45 @@ async function showNext(token = sequence) {
     retry.hidden = false;
   } finally { if (token === sequence) setBusy(false); }
 }
+// Pagefind's totalFilters counts include matches outside the active site.
+// Use the same authored choices and native control as the compact menu.
+function showCounts(result) {
+  const totals = result.totalFilters?.site;
+  const sites = [...siteSelect.options].slice(1)
+    .map(option => [option.value, totals?.[option.value]])
+    .filter(([, count]) => Number.isSafeInteger(count) && count > 0)
+    .sort((a, b) => b[1] - a[1]);
+  if (!sites.length || (sites.length === 1 && !siteSelect.value)) {
+    if (counts.contains(document.activeElement)) input.focus();
+    counts.hidden = true;
+    return;
+  }
+  const total = sites.reduce((sum, [, count]) => sum + count, 0);
+  const focused = counts.contains(document.activeElement);
+  const rows = [['', total], ...sites].map(([site, count]) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.value = site;
+    button.setAttribute('aria-pressed', String(site === siteSelect.value));
+    const label = document.createElement('span');
+    label.textContent = site || 'All sites';
+    const number = document.createElement('span');
+    number.textContent = count.toLocaleString();
+    button.append(label, number);
+    if (site) button.style.setProperty('--share', (100 * count / sites[0][1]) + '%');
+    return button;
+  });
+  counts.querySelector('div').replaceChildren(...rows);
+  counts.hidden = false;
+  if (focused) counts.querySelector('[aria-pressed=true]')?.focus({ preventScroll: true });
+}
+counts.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button || button.value === siteSelect.value) return;
+  siteSelect.value = button.value;
+  window.JehlpUI?.enhance(siteSelect);
+  siteSelect.dispatchEvent(new Event('change', { bubbles: true }));
+});
 function searching() {
   const scope = siteSelect.value;
   status.textContent = scope ? `Searching ${scope}…` : 'Searching all sites…';
@@ -145,6 +188,7 @@ async function runSearch() {
     const result = await engine.search(query, siteSelect.value ? { filters: { site: siteSelect.value } } : {});
     if (token !== sequence) return;
     matches = result.results;
+    showCounts(result);
     if (!matches.length) {
       const phrase = query.startsWith('"') && query.endsWith('"') ? query : `“${query}”`;
       status.textContent = `No results for ${phrase}${siteSelect.value ? ' in ' + siteSelect.value : ''}. Try fewer words or another site.`;
@@ -154,6 +198,7 @@ async function runSearch() {
   } catch (error) {
     if (token !== sequence) return;
     status.textContent = 'Search could not load. Check your connection and try again.';
+    counts.hidden = true;
     retry.hidden = false; showPage(true); setBusy(false);
   }
 }
@@ -165,6 +210,7 @@ input.addEventListener('input', () => {
   sequence++; clearTimeout(timer); more.hidden = true; retry.hidden = true;
   if (!normalizeQuery(input.value)) { idle(); return; }
   // Do not leave stale results clickable while a newer query is being typed.
+  counts.hidden = true;
   list.replaceChildren(); showPage(false); searching();
   timer = setTimeout(runSearch, 180);
 });

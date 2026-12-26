@@ -176,3 +176,30 @@ test('closing search resets both the native site and its visible menu', () => {
     assert.equal(visible, '');
   } finally { t.dom.window.close(); }
 });
+
+test('counts include only directory sites, keep keyboard focus and reset the filter', async () => {
+  const calls = [];
+  const t = setup(async (_, options) => {
+    calls.push(options.filters?.site);
+    return { results: [result()], totalFilters: { site: { Readers: 7, Notes: 200, Books: 2 } } };
+  });
+  try {
+    const select = t.$('#search-site');
+    select.add(new t.window.Option('Books', 'Books'));
+    t.$('.search-toggle').click();
+    t.submit('rare'); await settle();
+    const getButtons = () => [...t.document.querySelectorAll('#site-counts button')];
+    assert.deepEqual(getButtons().map(b => b.value), ['', 'Readers', 'Books']);
+    assert.equal(getButtons()[0].lastElementChild.textContent, '9');
+    getButtons()[2].focus();
+    getButtons()[2].click(); await settle();
+    assert.equal(select.value, 'Books');
+    assert.equal(t.document.activeElement, getButtons()[2]);
+    assert.equal(getButtons()[2].getAttribute('aria-pressed'), 'true');
+    getButtons()[0].click(); await settle();
+    assert.deepEqual(calls, [undefined, 'Books', undefined]);
+    assert.equal(select.value, '');
+    t.submit(''); await settle();
+    assert(t.$('#site-counts').hidden);
+  } finally { t.dom.window.close(); }
+});

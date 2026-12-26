@@ -54,7 +54,9 @@ category or page-count limit in the generator. The slash control opens full-text
 search across the authored public sites. `/` opens search; Escape clears and closes
 it, returning focus to its button. On wide screens the site filter sits beside the query
 and both stay in reach while the results scroll. While a query runs, its results take the place of the introduction
-and the directory. Clearing a query restores both.
+and the directory. Clearing a query restores both. On wide screens the right margin
+shows the number of matches in each site. A selection there uses the same filter
+as the site menu. If Pagefind cannot load the counts, the list still works.
 
 The directory is authored only: no automatic GitHub discovery or Other category.
 Add new destinations explicitly to the JSON with their intended category and name.

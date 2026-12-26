@@ -301,3 +301,65 @@ button.site-search > .search-label { display: none; }
   .search-options { gap: .4rem; }
   .search-options select, .search-options .ui-select { flex: 1; min-width: 0; }
 }
+
+/* An index leader connects the active title to its arrow across the row. */
+.page-links a:is(:hover, :focus-visible)::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px dotted var(--atlas-faint);
+  align-self: center;
+  min-width: 0;
+  margin: .3em .1em 0;
+}
+.page-links .link-point { order: 1; }
+@container atlas (min-width:67rem) {
+  .category-label { font-size: 1rem; letter-spacing: .055em; font-variant-caps: small-caps; }
+  .page-links { margin-top: .45rem; }
+  .atlas-category:has(a:is(:hover, :focus-visible)) .type-study { color:var(--atlas-accent); }
+}
+
+/* A breakdown of the same search, without changing the ranked order. */
+#site-counts { display: none; }
+@container atlas (min-width: 64rem) {
+  .search-panel:has(#site-counts:not([hidden])) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 16rem;
+    column-gap: 3rem;
+    max-width: none;
+    align-items: start;
+  }
+  .search-panel > :not(#site-counts) { grid-column: 1; }
+  .search-panel > button { justify-self: start; }
+  #site-counts {
+    display: block;
+    grid-column: 2;
+    grid-row: 1 / span 5;
+    position: sticky;
+    top: 5rem;
+    max-height: calc(100vh - 6rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    margin-top: .9rem;
+  }
+  #site-counts h2 { margin: 0 0 .8rem; font: bold 1.1rem/1.35 var(--display); }
+  #site-counts button {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .65rem;
+    width: 100%;
+    color: var(--ink);
+    font: 1rem/1.4 var(--ui);
+    text-align: left;
+    padding: .55rem 0 .65rem;
+    background: linear-gradient(var(--atlas-accent),var(--atlas-accent)) left bottom / var(--share,0%) 2px no-repeat;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  #site-counts button span:last-child { font: var(--text-ui)/1.4 var(--mono); color: var(--muted-strong); }
+  #site-counts button:is(:hover,:focus-visible,[aria-pressed=true]) { color: var(--atlas-accent); }
+  #site-counts button[aria-pressed=true] { font-weight: bold; }
+  #site-counts button:focus-visible { outline-offset: -2px; }
+  .search-results li { grid-template-columns: 9rem minmax(0, 1fr); column-gap: 1.5rem; }
+  .search-results { margin-top: .65rem; }
+}
