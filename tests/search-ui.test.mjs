@@ -32,6 +32,9 @@ test('Slash/Escape, empty state and focus restoration preserve directory disclos
     t.$('.atlas-category').open = false;
     t.document.body.dispatchEvent(new t.window.KeyboardEvent('keydown', { key: '/', bubbles: true }));
     assert.equal(t.document.activeElement.id, 'page-query');
+    assert.equal(t.$('.search-toggle').getAttribute('aria-label'), 'Close search');
+    assert.equal(t.$('.search-label').textContent, 'Close');
+    assert.equal(t.$('#search-site').form, t.$('.page-search'));
     assert.equal(t.$('#search-panel').hidden, false);
     t.submit(''); await settle();
     assert.equal(t.$('#directory').hidden, false);
@@ -51,6 +54,8 @@ test('Slash/Escape, empty state and focus restoration preserve directory disclos
     for (const selector of ['.site-intro', '.atlas-rule', '#directory']) assert.equal(t.$(selector).hidden, false, `closing search restores ${selector}`);
     assert.equal(t.$('.atlas-category').open, false);
     assert.equal(t.document.activeElement, t.$('.search-toggle'));
+    assert.equal(t.$('.search-toggle').getAttribute('aria-label'), 'Search all sites');
+    assert.equal(t.$('.search-label').textContent, 'Search');
   } finally { t.dom.window.close(); }
 });
 test('loading and no-results states are distinct and filters reach the engine', async () => {

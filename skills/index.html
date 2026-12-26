@@ -20,7 +20,7 @@
     <link rel="icon" href="https://jehlp.net/site-theme/v2/favicons/site-theme.png" type="image/png">
     <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261108-justify">
-    <link rel="stylesheet" href="../assets/skills.css?v=20261225-index">
+    <link rel="stylesheet" href="../assets/skills.css?v=20261225-index2">
   </head>
   <body data-site-tone="blue">
     <a class="skip-link" href="#skills">Skip to skills</a>
@@ -192,6 +192,7 @@
             <div class="skill-body prose">
 <p>Read site-theme/docs/QA-MATRIX.md and select the rows relevant to the requested change. Inspect existing test commands before running them; report static tests, script behavior tests, and rendered browser evidence separately.</p>
 <p>Compare the same task and data before and after the change. At 1440 × 900, note the first visible passage, results or actions. Check long names, uneven groups and the last row. At 200% text, check the reading column even if the document has no horizontal overflow. A wide figure can leave too little room for a sentence.</p>
+<p>For layouts that depend on screen height, check a 1280 × 720 laptop. Scroll past a sticky toolbar. Tab back to the first result and check that the toolbar leaves the focused link visible. If the main change appears after an action, capture that state before and after the edit. Use the same query, selection or chapter in both images.</p>
 <p>For a directory, compare the ordered destinations and keyboard path. Check the largest section and the single-link sections. With search open, choose a site, clear or close search, then reopen it. Check the displayed selection against the native value. For a tabbed catalog, test independent queries, an empty result, clearing the filter and keyboard tab changes.</p>
 <p>For shared-theme work, make the browser actually load the candidate local theme. Use temporary response rewriting or request interception for the production theme URL, or a throwaway preview copy. Never commit localhost URLs. Rebuild generated documents and the solver export first. Build Jekyll locally; do not mistake archived _site output for the candidate source.</p>
 <p>Check the link preview of every new or changed page with <code>node tools/check-embeds.mjs</code> (local files, or the published site with <code>--crawl</code>): title, description, canonical address, an opaque image and the card type. Exercise 390px and 1440px light/dark layouts, keyboard traversal, meaningful focus, 200% text enlargement, and relevant no-JS/print/reduced-motion behavior. Add widths only when a concrete breakpoint defect needs isolation. Test real primary interactions rather than taking only screenshots. Capture representative evidence with viewport, theme and state.</p>

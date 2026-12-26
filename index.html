@@ -22,8 +22,8 @@
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261108-justify">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css?v=20261108-margin">
     <script src="https://jehlp.net/site-theme/v2/components.js" defer></script>
-    <link rel="stylesheet" href="assets/styles.css?v=20261225-atlas">
-    <script src="assets/app.js?v=20261225-filter" type="module"></script>
+    <link rel="stylesheet" href="assets/styles.css?v=20261225-atlas2">
+    <script src="assets/app.js?v=20261225-filter2" type="module"></script>
   </head>
   <body>
     <a class="skip-link" href="#directory">Skip to pages</a>
@@ -32,14 +32,14 @@
         <form class="page-search" role="search" hidden>
           <label class="sr-only" for="page-query">Search all sites</label>
           <input id="page-query" type="search" autocomplete="off" placeholder="Search all sites" aria-controls="search-results" aria-describedby="search-hint" enterkeyhint="search">
+          <div class="search-options">
+            <label class="sr-only" for="search-site">Search in</label>
+            <select id="search-site" data-ui-select><option value="">All sites</option><option value="Profile">Profile</option><option value="Links">Links</option><option value="Accounts">Accounts</option><option value="Albatross Koukairoku">Albatross Koukairoku</option><option value="Black Sheep Town">Black Sheep Town</option><option value="Omniscient Reader’s Viewpoint">Omniscient Reader’s Viewpoint</option><option value="Logical Solvers">Logical Solvers</option><option value="Gazetteer">Gazetteer</option><option value="Readers">Readers</option><option value="Erdős 1016 &amp; Graph Theory">Erdős 1016 &amp; Graph Theory</option><option value="AI Math Results">AI Math Results</option><option value="Riemann Hypothesis Notes">Riemann Hypothesis Notes</option><option value="Cookie Clicker">Cookie Clicker</option><option value="MTL Guide">MTL Guide</option><option value="Style Library">Style Library</option><option value="Skills">Skills</option><option value="Site Theme">Site Theme</option><option value="NDB Idle">NDB Idle</option><option value="Puzzles">Puzzles</option><option value="Baba Is You">Baba Is You</option><option value="Pokémon Reborn">Pokémon Reborn</option><option value="Omnifactory">Omnifactory</option><option value="NGU Idle">NGU Idle</option><option value="Box Logic">Box Logic</option><option value="Better 1.12.2">Better 1.12.2</option><option value="Borderlands 2 Armory">Borderlands 2 Armory</option><option value="Mystery Consensus">Mystery Consensus</option><option value="AI Painting">AI Painting</option></select>
+          </div>
         </form>
-        <span class="site-utility-pair"><button class="search-toggle site-search" type="button" aria-label="Search all sites" aria-expanded="false" aria-controls="page-query search-panel" title="Search all sites (/)" hidden><span aria-hidden="true">/</span></button><button class="theme-toggle" type="button" data-theme-toggle aria-label="Use dark theme" aria-pressed="false">◐</button></span>
+        <span class="site-utility-pair"><button class="search-toggle site-search" type="button" aria-label="Search all sites" aria-expanded="false" aria-controls="page-query search-panel" title="Search all sites (/)" hidden><span class="search-label" aria-hidden="true">Search</span></button><button class="theme-toggle" type="button" data-theme-toggle aria-label="Use dark theme" aria-pressed="false">◐</button></span>
       </div>
       <section id="search-panel" class="search-panel" aria-label="Site search results" aria-busy="false" hidden>
-        <div class="search-options">
-          <label class="sr-only" for="search-site">Search in</label>
-          <select id="search-site" data-ui-select><option value="">All sites</option><option value="Profile">Profile</option><option value="Links">Links</option><option value="Accounts">Accounts</option><option value="Albatross Koukairoku">Albatross Koukairoku</option><option value="Black Sheep Town">Black Sheep Town</option><option value="Omniscient Reader’s Viewpoint">Omniscient Reader’s Viewpoint</option><option value="Logical Solvers">Logical Solvers</option><option value="Gazetteer">Gazetteer</option><option value="Readers">Readers</option><option value="Erdős 1016 &amp; Graph Theory">Erdős 1016 &amp; Graph Theory</option><option value="AI Math Results">AI Math Results</option><option value="Riemann Hypothesis Notes">Riemann Hypothesis Notes</option><option value="Cookie Clicker">Cookie Clicker</option><option value="MTL Guide">MTL Guide</option><option value="Style Library">Style Library</option><option value="Skills">Skills</option><option value="Site Theme">Site Theme</option><option value="NDB Idle">NDB Idle</option><option value="Puzzles">Puzzles</option><option value="Baba Is You">Baba Is You</option><option value="Pokémon Reborn">Pokémon Reborn</option><option value="Omnifactory">Omnifactory</option><option value="NGU Idle">NGU Idle</option><option value="Box Logic">Box Logic</option><option value="Better 1.12.2">Better 1.12.2</option><option value="Borderlands 2 Armory">Borderlands 2 Armory</option><option value="Mystery Consensus">Mystery Consensus</option><option value="AI Painting">AI Painting</option></select>
-        </div>
         <p id="search-hint" class="search-hint">Put a phrase in quotes for an exact match.</p>
         <p id="page-status" class="search-status" role="status" aria-live="polite" aria-atomic="true"></p>
         <ol id="search-results" class="search-results"></ol>

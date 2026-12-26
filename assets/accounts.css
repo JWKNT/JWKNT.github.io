@@ -24,7 +24,19 @@
   overflow-wrap: anywhere;
 }
 .account-handle { color: var(--muted-strong); font: var(--text-ui)/1.4 var(--mono); }
-.account-site :first-child { margin-left: auto; }
+.account-mark {
+  flex: none;
+  align-self: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: var(--blue);
+}
+.account-handle, .account-site:not(:has(.account-handle)) .ui-link-arrow { margin-left: auto; }
 .account-site .ui-link-arrow { align-self: center; color: var(--muted); }
 .account-site:is(:hover, :focus-visible),
 .account-site:is(:hover, :focus-visible) span { color: var(--blue); }

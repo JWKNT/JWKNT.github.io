@@ -64,9 +64,15 @@ function idle() {
   hint.hidden = false;
   if (!form.hidden) rememberSearch();
 }
+function labelSearch(open) {
+  toggle.setAttribute('aria-expanded', String(open));
+  toggle.setAttribute('aria-label', open ? 'Close search' : 'Search all sites');
+  toggle.title = open ? 'Close search (Esc)' : 'Search all sites (/)';
+  toggle.querySelector('.search-label').textContent = open ? 'Close' : 'Search';
+}
 function openSearch() {
   form.hidden = false; panel.hidden = false;
-  toggle.setAttribute('aria-expanded', 'true');
+  labelSearch(true);
   input.focus();
   rememberSearch();
 }
@@ -75,7 +81,7 @@ function closeSearch() {
   window.JehlpUI?.enhance(siteSelect);
   idle();
   form.hidden = true; panel.hidden = true;
-  toggle.setAttribute('aria-expanded', 'false'); toggle.focus();
+  labelSearch(false); toggle.focus();
   rememberSearch(false);
 }
 function excerpt(html) {

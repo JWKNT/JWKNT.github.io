@@ -103,7 +103,7 @@ body { margin: 0; }
   font-weight: normal;
   text-wrap: initial;
 }
-.category-label { font: 700 .875rem/1.4 var(--ui, var(--serif)); letter-spacing: .045em; }
+.category-label { color: var(--atlas-accent); font: 700 .9375rem/1.4 var(--ui, var(--serif)); letter-spacing: .035em; }
 .page-links { list-style: none; margin: .35rem 0 0; padding: 0; }
 .page-links li { margin: 0; padding: 0; }
 .page-links a {
@@ -192,6 +192,12 @@ body { margin: 0; }
   .type-study { transform: scale(.53); }
   .intro-seal { width: 4.25rem; height: 4.25rem; }
 }
+@container atlas (min-width: 67rem) and (max-width: 71rem) {
+  .site-intro, .directory { --study-space: 4.75rem; }
+  .directory { column-gap: 1.5rem; }
+  .page-links a { font-size: 1.0625rem; }
+  .type-study { transform: scale(.49); }
+}
 @container atlas (min-width: 36rem) and (max-width: 66.99rem) {
   .atlas-category[data-category="games"] { grid-row: span 3; }
 }
@@ -201,6 +207,15 @@ body { margin: 0; }
   .type-study { transform: scale(.42); }
   .intro-seal { width: min(3.5rem, 8vw); height: auto; }
   .intro-text { font-size: 1.125rem; }
+}
+/* Keep the complete directory in view on shorter laptops. */
+@media (min-width: 72rem) and (max-height: 52rem) and (pointer: fine) {
+  .atlas { padding-block: .5rem; }
+  .site-intro { margin: .4rem 0 1rem; }
+  .intro-text { font-size: 1.15rem; line-height: 1.5; }
+  .atlas-category { padding-block: .9rem; }
+  .type-study { top: .9rem; }
+  .page-links a { min-height: 1.875rem; padding-block: .1rem; }
 }
 @media (pointer: coarse) {
   .page-links a { min-height: 2.75rem; }
@@ -237,7 +252,32 @@ body { margin: 0; }
    as needed. No overlay, independent scrollport, or directory layout changes. The
    panel opens directly under the search box, and a query's results take the place
    of the introduction and the directory. */
-.page-search { min-width: 0; }
+button.site-search > .search-label { display: none; }
+@container atlas (min-width: 34rem) {
+  .index-tools button.site-search {
+    width: auto;
+    grid-template-columns: auto var(--utility-size, 2.75rem);
+  }
+  .index-tools button.site-search::before { grid-area: 1 / 2; }
+  button.site-search > .search-label {
+    grid-area: 1 / 1;
+    display: inline;
+    padding-left: .6rem;
+    font: 500 1rem/1.4 var(--ui);
+  }
+}
+.page-search { display: grid; gap: .5rem; }
+@container atlas (min-width: 50rem) {
+  .page-search { flex: 1 1 58rem; max-width: 58rem; grid-template-columns: minmax(0, 1fr) 18rem; gap: 1.5rem; }
+  .index-tools:has(.page-search:not([hidden])) {
+    position: sticky;
+    z-index: 40;
+    top: 0;
+    padding-block: .5rem;
+    background: var(--paper);
+  }
+  .search-results a, .page-links a { scroll-margin-block-start: 5rem; }
+}
 .search-panel { max-width: 58rem; margin: .75rem 0 0; }
 .search-options { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
 .search-options select, .search-options .ui-select { width: min(100%, 18rem); min-width: 0; }
@@ -248,11 +288,11 @@ body { margin: 0; }
 .search-results li { padding: 1rem 0; border-top: 1px solid var(--atlas-faint); }
 .search-result-site { margin: 0 0 .2rem; color: var(--muted); font-size: .8rem; }
 .search-result-link { font: 700 1.2rem/1.4 var(--display); overflow-wrap: anywhere; }
-.search-excerpt { margin: .5rem 0 0; font-size: 1rem; line-height: 1.65; overflow-wrap: anywhere; }
+.search-excerpt { margin: .45rem 0 0; text-align: start; font-size: 1rem; line-height: 1.6; overflow-wrap: anywhere; }
 .search-excerpt mark { color: var(--ink); background: transparent; font-weight: bold; text-decoration: underline; text-decoration-color: var(--atlas-accent); text-underline-offset: .15em; }
 @media (min-width: 60rem) {
   .search-results li { display: grid; grid-template-columns: 11rem minmax(0, 1fr); column-gap: 2rem; }
-  .search-result-site { grid-row: span 2; padding-top: .25rem; font: var(--text-ui)/1.45 var(--ui); text-align: start; }
+  .search-result-site { color: var(--atlas-accent); grid-row: span 2; padding-top: .25rem; font: var(--text-ui)/1.45 var(--ui); text-align: start; }
   .search-result-link { justify-self: start; }
 }
 #search-more, #search-retry { min-height: 2.75rem; }
