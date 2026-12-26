@@ -271,8 +271,8 @@ test('decorative studies keep their original font and fixed geometry', async () 
   assert.match(css, /\.intro-text \{[^}]*font: 1\.25rem\/1\.65 var\(--reading\);/);
   assert.match(css, /\.type-study \{[^}]*font-size: 16px;/);
   assert.match(css, /\.study-parentheses \.glyph \{ font-size: 128px;/);
-  assert.match(index, /assets\/styles\.css\?v=20261225-atlas/);
-  assert.match(index, /assets\/app\.js\?v=20261225-filter/);
+  assert.match(index, /assets\/styles\.css\?v=20261226-atlas/);
+  assert.match(index, /assets\/app\.js\?v=20261226-filter/);
 });
 
 test('search opens directly under the search box, above the introduction', async () => {

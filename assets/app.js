@@ -9,6 +9,7 @@ const directory = document.querySelector('#directory');
 const page = [document.querySelector('.site-intro'), document.querySelector('.atlas-rule'), directory].filter(Boolean);
 const panel = document.querySelector('#search-panel');
 const list = document.querySelector('#search-results');
+const quick = document.querySelector('#quick-pages');
 const siteSelect = document.querySelector('#search-site');
 const counts = document.querySelector('#site-counts');
 const more = document.querySelector('#search-more');
@@ -63,6 +64,7 @@ function idle() {
   matches = []; shown = 0;
   list.replaceChildren(); more.hidden = true; retry.hidden = true;
   counts.hidden = true;
+  quick.hidden = true; quick.replaceChildren(); delete quick.dataset.term;
   status.textContent = ''; setBusy(false);
   showPage(true);
   hint.hidden = false;
@@ -114,6 +116,36 @@ for (const entry of directory.querySelectorAll('li[data-project]')) {
   const src = ['erdos1016', 'cookie-clicker', 'gazetteer'].includes(id)
     ? `/${id}/assets/mark.png` : `/site-theme/v2/marks/${shared}.png`;
   resultMarks.set(entry.textContent.trim(), src);
+}
+// A directory link stays available while full-text search loads.
+const key = text => text.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase()
+  .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const destinations = [...directory.querySelectorAll('[data-project] a')].map(a => ({
+  name: a.textContent.trim(), href: a.getAttribute('href'), key: key(a.textContent),
+  group: key(a.closest('section').querySelector('.category-label').textContent),
+}));
+function quickPages(query) {
+  // Do not replace a focused shortcut when the debounced search begins.
+  if (quick.dataset.term === query && quick.dataset.scope === siteSelect.value) return;
+  quick.dataset.term = query;
+  quick.dataset.scope = siteSelect.value;
+  const term = key(query);
+  const words = term.split(' ');
+  const pages = siteSelect.value || term.length < 2 || query.includes('"') ? [] :
+    destinations.filter(dest => dest.group === term ||
+      words.every(word => dest.key.split(' ').some(part => part.startsWith(word))));
+  quick.hidden = !pages.length;
+  quick.replaceChildren(...pages.map(({ name, href }) => {
+    const a = document.createElement('a');
+    a.href = href;
+    a.textContent = name;
+    const mark = resultMarks.get(name);
+    if (mark) {
+      a.className = 'with-mark';
+      a.style.setProperty('--result-mark', `url("${mark}")`);
+    }
+    return a;
+  }));
 }
 function resultRow(result) {
   const path = safeResultURL(result.url, location.origin);
@@ -196,6 +228,7 @@ async function runSearch() {
   rememberSearch();
   const token = ++sequence;
   matches = []; shown = 0;
+  quickPages(query);
   list.replaceChildren(); more.hidden = true; retry.hidden = true; hint.hidden = true;
   showPage(false); setBusy(true); searching();
   try {
@@ -207,7 +240,7 @@ async function runSearch() {
     showCounts(result);
     if (!matches.length) {
       const phrase = query.startsWith('"') && query.endsWith('"') ? query : `“${query}”`;
-      status.textContent = `No results for ${phrase}${siteSelect.value ? ' in ' + siteSelect.value : ''}. Try fewer words or another site.`;
+      status.textContent = !quick.hidden ? `No matching passages for ${phrase}.` : `No results for ${phrase}${siteSelect.value ? ' in ' + siteSelect.value : ''}. Try fewer words or another site.`;
       setBusy(false); return;
     }
     await showNext(token);
@@ -227,6 +260,7 @@ input.addEventListener('input', () => {
   if (!normalizeQuery(input.value)) { idle(); return; }
   // Do not leave stale results clickable while a newer query is being typed.
   counts.hidden = true;
+  quickPages(normalizeQuery(input.value));
   list.replaceChildren(); showPage(false); searching();
   timer = setTimeout(runSearch, 180);
 });

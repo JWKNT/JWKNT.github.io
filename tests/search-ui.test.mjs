@@ -204,3 +204,23 @@ test('counts include only directory sites, keep keyboard focus and reset the fil
     assert(t.$('#site-counts').hidden);
   } finally { t.dom.window.close(); }
 });
+
+test('directory shortcuts work before the search index loads and respect the scope', async () => {
+  const t = setup(async () => ({ results: [] }));
+  try {
+    t.$('.search-toggle').click();
+    t.submit('read');
+    assert.equal(t.$('#quick-pages a').getAttribute('href'), '/readers/');
+    assert.equal(t.$('#quick-pages a').textContent, 'Readers');
+    t.submit('"read"');
+    assert.ok(t.$('#quick-pages').hidden);
+    t.submit('reading');
+    assert.equal(t.$('#quick-pages a').textContent, 'Readers');
+    t.$('#search-site').value = 'Readers';
+    t.submit('read');
+    assert.ok(t.$('#quick-pages').hidden);
+    t.submit('');
+    assert.equal(t.$('#quick-pages').childElementCount, 0);
+    await settle();
+  } finally { t.dom.window.close(); }
+});

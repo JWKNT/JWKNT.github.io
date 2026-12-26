@@ -20,7 +20,7 @@
     <link rel="icon" href="https://jehlp.net/site-theme/v2/favicons/site-theme.png" type="image/png">
     <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261108-justify">
-    <link rel="stylesheet" href="../assets/skills.css?v=20261225-chapters">
+    <link rel="stylesheet" href="../assets/skills.css?v=20261226-chapters">
   </head>
   <body data-site-tone="blue">
     <a class="skip-link" href="#skills">Skip to skills</a>
@@ -219,6 +219,7 @@
 <p>Preserve existing user work. Use an explicit file list per repo; never git add -A across the desktop bin directory. Build from authored sources, include tracked generated outputs, and review git diff --check. Do not commit local credentials, runtime game state, preview URL rewrites or stale _site output. Theme skills are maintained in site-theme and versioned with its source.</p>
 <p>Before a shared v2 release, review available consumers outside the archive, including reader surfaces, and confirm local candidates passed relevant QA. Publish new PNG marks and component assets before their consumers reference them. Consumer code using new CSS tokens should keep fallback values so release order does not blank the UI. Identify the theme commit, affected consumer commits and rollback commits; rebuild embedded exports, including their PNG identities, where needed.</p>
 <p>Prepare a concrete release plan and commits. Push or deploy only when included in the user's current authorization; a local preparation request does not authorize publication. Before a push, check the link preview of each new or changed page with <code>node &lt;site-theme&gt;/tools/check-embeds.mjs &lt;files&gt;</code>. After an authorized deploy, verify the actual public routes, stylesheet/script asset responses, canonical metadata, the link previews (<code>check-embeds.mjs https://jehlp.net/&lt;site&gt;/ --crawl</code>) and a representative interaction. If routing ownership is unclear, report the precise unresolved setting rather than guessing or rewriting remotes.</p>
+<p>For a review of many sites, check local HTML first. Use one public check at a time. Give <code>--crawl</code> a project directory such as <code>https://jehlp.net/puzzles/</code>. Home links stay outside that directory. Use explicit URLs for individual pages. A crawl from <code>https://jehlp.net/</code> can reach every linked project. If the server returns HTTP 429, stop public checks and wait before you resume. Use a single set of results across parallel reviews.</p>
 <p class="skill-shared-ref">Shared section: <a href="#shared-original-technical-writing">Original technical writing</a></p>
             </div>
           </article>

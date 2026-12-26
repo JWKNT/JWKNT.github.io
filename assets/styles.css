@@ -371,3 +371,34 @@ button.site-search > .search-label { display: none; }
   .search-results li:has(a:is(:hover,:focus-visible)) .with-mark::before { background:var(--atlas-accent); }
   .search-excerpt mark { text-decoration:none; background:var(--mark); font-weight:inherit; }
 }
+
+.parallel-lines { position:absolute; width:2.4em; left:2.12em; top:2.43em; transform:rotate(15deg); }
+@container atlas (min-width:67rem) {
+  .directory .category-label { font-size:1.08rem; letter-spacing:.065em; }
+  .directory .page-links a { text-wrap:pretty; }
+  .directory .category-heading { align-items:baseline; }
+  .atlas-category:focus-within .category-label { text-decoration:underline; text-underline-offset:.27em; }
+}
+
+/* Direct links precede the ranked passages. */
+#quick-pages {
+  display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 2rem;
+  border-bottom:1px solid var(--line-strong); padding:.6rem 0 1rem;
+}
+#quick-pages a {
+  display:inline-flex; align-items:center; min-width:0; gap:.6rem;
+  font:700 1.17rem/1.4 var(--display); color:var(--ink);
+  overflow-wrap:anywhere; text-decoration:none; scroll-margin-block-start:6rem;
+}
+#quick-pages .with-mark::before {
+  content:""; width:1.65rem; height:1.65rem; flex:none;
+  background:currentColor; mask:var(--result-mark) center/contain no-repeat;
+}
+#quick-pages a::after {
+  content:""; width:.45rem; height:.45rem; flex:none;
+  border-top:1px solid; border-right:1px solid;
+  transform:rotate(45deg); margin-right:.25rem; color:var(--atlas-accent);
+}
+#quick-pages a:is(:hover,:focus-visible) {
+  color:var(--atlas-accent); text-decoration:underline; text-underline-offset:.2em;
+}

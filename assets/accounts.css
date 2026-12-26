@@ -43,3 +43,16 @@
 @media (max-width: 28rem) {
   .account-site { gap: .6rem; padding: .75rem 0; }
 }
+
+/* Connect each name with its handle even across a wide column. */
+@media (min-width:38rem) {
+  .account-site { gap:.82rem; padding:1.28rem 0; align-items:center; }
+  .account-mark { width:1.8rem; height:1.8rem; }
+  .account-site:has(.account-handle)::after {
+    content:""; flex:1 0 0; min-width:0; border-bottom:1px dotted var(--line-strong);
+    margin-top:.45rem;
+  }
+  .account-handle, .account-site .ui-link-arrow { order:1; }
+  .account-handle { font-size:.9375rem; color:var(--blue); }
+  .account-site:is(:hover,:focus-visible)::after { border-color:var(--blue); }
+}
