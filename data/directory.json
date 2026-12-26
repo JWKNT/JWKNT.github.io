@@ -3,7 +3,6 @@
     "id": "me", "label": "Me", "mark": "whorl",
     "pages": [
       { "id": "profile", "label": "Profile", "href": "/profile/" },
-      { "id": "links", "label": "Links", "href": "/links/" },
       { "id": "accounts", "label": "Accounts", "href": "/accounts/" }
     ]
   },
@@ -28,7 +27,6 @@
     "pages": [
       { "id": "erdos1016", "label": "Erdős 1016 & Graph Theory", "href": "/erdos1016/", "open": "/erdos1016/graph-theory/" },
       { "id": "ai-math", "label": "AI Math Results", "href": "/ai-math/" },
-      { "id": "notes", "label": "Riemann Hypothesis Notes", "href": "/notes/", "open": "/notes/rh/" },
       { "id": "cookie-clicker", "label": "Cookie Clicker", "href": "/cookie-clicker/" }
     ]
   },

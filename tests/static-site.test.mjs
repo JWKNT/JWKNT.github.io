@@ -191,7 +191,6 @@ test('Mathematics has an abstract category mark and plain Erdős and Cookie Clic
   assert.deepEqual(mathematics.pages, [
     { id: 'erdos1016', label: 'Erdős 1016 & Graph Theory', href: '/erdos1016/', open: '/erdos1016/graph-theory/' },
     { id: 'ai-math', label: 'AI Math Results', href: '/ai-math/' },
-    { id: 'notes', label: 'Riemann Hypothesis Notes', href: '/notes/', open: '/notes/rh/' },
     { id: 'cookie-clicker', label: 'Cookie Clicker', href: '/cookie-clicker/' },
   ]);
   assert.ok(!categories.find(category => category.id === 'translations').pages.some(page => page.id === 'erdos1016'));
@@ -228,6 +227,11 @@ test('Art comes last under one sweep of a brush and holds AI Painting', () => {
   assert.deepEqual(categories.slice(-3).map(group => group.id), ['games', 'data', 'art']);
 });
 
+test('the direct-only sites stay out of the directory and search options', () => {
+  assert.ok(!destinations.some(page => ['/notes/', '/links/'].includes(page.href)));
+  assert.doesNotMatch(index, /href="\/(?:links|notes)\/|<option value="(?:Links|Riemann Hypothesis Notes)"/);
+});
+
 test('Me comes first under an abstract mark and holds the personal pages', () => {
   const [first] = categories;
   assert.equal(first.id, 'me');
@@ -235,7 +239,6 @@ test('Me comes first under an abstract mark and holds the personal pages', () =>
   assert.equal(first.mark, 'whorl');
   assert.deepEqual(first.pages, [
     { id: 'profile', label: 'Profile', href: '/profile/' },
-    { id: 'links', label: 'Links', href: '/links/' },
     { id: 'accounts', label: 'Accounts', href: '/accounts/' },
   ]);
   assert.match(index, /<nav class="directory"[^>]*>\s*<section class="atlas-category" data-category="me"/);
