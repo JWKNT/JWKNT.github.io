@@ -71,7 +71,9 @@ function openSearch() {
   rememberSearch();
 }
 function closeSearch() {
-  input.value = ''; siteSelect.value = ''; idle();
+  input.value = ''; siteSelect.value = '';
+  window.JehlpUI?.enhance(siteSelect);
+  idle();
   form.hidden = true; panel.hidden = true;
   toggle.setAttribute('aria-expanded', 'false'); toggle.focus();
   rememberSearch(false);
@@ -118,6 +120,10 @@ async function showNext(token = sequence) {
     retry.hidden = false;
   } finally { if (token === sequence) setBusy(false); }
 }
+function searching() {
+  const scope = siteSelect.value;
+  status.textContent = scope ? `Searching ${scope}…` : 'Searching all sites…';
+}
 async function runSearch() {
   clearTimeout(timer);
   const query = normalizeQuery(input.value);
@@ -126,7 +132,7 @@ async function runSearch() {
   const token = ++sequence;
   matches = []; shown = 0;
   list.replaceChildren(); more.hidden = true; retry.hidden = true; hint.hidden = true;
-  showPage(false); setBusy(true); status.textContent = 'Searching all sites…';
+  showPage(false); setBusy(true); searching();
   try {
     const engine = await loadEngine(query);
     if (token !== sequence) return;
@@ -134,7 +140,8 @@ async function runSearch() {
     if (token !== sequence) return;
     matches = result.results;
     if (!matches.length) {
-      status.textContent = `No results for “${query}”${siteSelect.value ? ' in ' + siteSelect.value : ''}. Try fewer words or another site.`;
+      const phrase = query.startsWith('"') && query.endsWith('"') ? query : `“${query}”`;
+      status.textContent = `No results for ${phrase}${siteSelect.value ? ' in ' + siteSelect.value : ''}. Try fewer words or another site.`;
       setBusy(false); return;
     }
     await showNext(token);
@@ -152,7 +159,7 @@ input.addEventListener('input', () => {
   sequence++; clearTimeout(timer); more.hidden = true; retry.hidden = true;
   if (!normalizeQuery(input.value)) { idle(); return; }
   // Do not leave stale results clickable while a newer query is being typed.
-  list.replaceChildren(); showPage(false); status.textContent = 'Searching all sites…';
+  list.replaceChildren(); showPage(false); searching();
   timer = setTimeout(runSearch, 180);
 });
 siteSelect.addEventListener('change', runSearch);

@@ -157,3 +157,17 @@ test('Escape consumed by an inner dropdown leaves search open', () => {
     assert.equal(t.document.activeElement, t.$('.search-toggle'));
   } finally { t.dom.window.close(); }
 });
+
+test('closing search resets both the native site and its visible menu', () => {
+  const t = setup(async () => ({ results: [] }));
+  try {
+    t.$('.search-toggle').click();
+    const select = t.$('#search-site');
+    select.value = 'Readers';
+    let visible;
+    t.window.JehlpUI = { enhance(element) { visible = element.value; } };
+    t.$('.search-toggle').click();
+    assert.equal(select.value, '');
+    assert.equal(visible, '');
+  } finally { t.dom.window.close(); }
+});

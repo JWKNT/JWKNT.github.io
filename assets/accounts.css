@@ -1,15 +1,33 @@
-/* Accounts: one quiet row per profile on another site, with the name at the left and
-   the handle at the right. The shared theme owns tokens, type, links and focus. */
-.accounts-shell { width: min(46rem, calc(100% - 2 * var(--gutter, 1.5rem))); margin: 0 auto; padding: clamp(1.75rem, 4vw, 3rem) 0 4rem; }
-/* The masthead rule is the boundary above the list. */
-.accounts { margin: 0; padding: 0; list-style: none; }
-.accounts li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .15rem 1.5rem; align-items: baseline; padding: .7rem 0; border-bottom: 1px solid var(--line); }
-.account-site { grid-column: 1; justify-self: start; display: inline-flex; align-items: baseline; gap: .45rem; color: var(--ink); font: 1.24rem/1.45 var(--display); text-decoration: none; overflow-wrap: anywhere; }
-.account-site .ui-link-arrow { color: var(--muted); }
-.account-site:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
-.account-site:hover .ui-link-arrow { color: currentColor; }
-.account-handle { grid-column: 2; color: var(--muted-strong); font: var(--text-ui)/1.4 var(--mono); text-align: right; overflow-wrap: anywhere; }
-
-@media (pointer: coarse) {
-  .account-site { align-items: center; min-height: 2.75rem; }
+/* Keep the profile and handle together in a single link, in source order. */
+.accounts-shell {
+  width: var(--site-frame-width, min(74rem, calc(100% - 2rem)));
+  margin: 0 auto;
+  padding: 1.25rem 0 3rem;
+}
+.accounts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+  column-gap: clamp(2rem, 6vw, 5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.accounts li { border-bottom: 1px solid var(--line); min-width: 0; }
+.account-site {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1rem 0;
+  color: var(--ink);
+  font: 1.25rem/1.4 var(--display);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.account-handle { color: var(--muted-strong); font: var(--text-ui)/1.4 var(--mono); }
+.account-site :first-child { margin-left: auto; }
+.account-site .ui-link-arrow { align-self: center; color: var(--muted); }
+.account-site:is(:hover, :focus-visible),
+.account-site:is(:hover, :focus-visible) span { color: var(--blue); }
+@media (max-width: 28rem) {
+  .account-site { gap: .6rem; padding: .75rem 0; }
 }

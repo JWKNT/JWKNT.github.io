@@ -17,7 +17,7 @@ test('the accounts page is the deterministic build of the authored list', () => 
 
 test('every account is a labelled same-person link with optional handle', () => {
   const html = renderAccountsPage(fixture());
-  assert.match(html, /<li><a class="account-site" href="https:\/\/example\.com\/me" rel="me">Example<span class="ui-link-arrow" aria-hidden="true"><\/span><\/a><span class="account-handle">me<\/span><\/li>/);
+  assert.match(html, /<li><a class="account-site" href="https:\/\/example\.com\/me" rel="me">Example<span class="account-handle">me<\/span><span class="ui-link-arrow" aria-hidden="true"><\/span><\/a><\/li>/);
   assert.match(html, /<li><a class="account-site" href="https:\/\/other\.example\/u\/1\?tab=a&amp;b=c" rel="me">Other<span class="ui-link-arrow" aria-hidden="true"><\/span><\/a><\/li>/);
   assert.match(html, /<meta name="description" content="jehlp on Example, Other\.">/);
 });

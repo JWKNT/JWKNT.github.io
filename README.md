@@ -25,10 +25,10 @@ a quiet, ink-like identity; it is decorative and hidden from assistive technolog
 It is not a replacement for the shared PNG masthead convention on project pages.
 No images, canvas, animation, or framework are needed for these code-native studies.
 
-Keep the directory compact: a two-column desktop composition and a single column
-on mobile, with no internal scrollports. Preserve the shared paper/charcoal
-palette, serif destinations, readable sans-serif categories, and focus behavior.
-Only homepage-local CSS changes this composition; subpage styles are untouched.
+Use three columns on wide desktops, two on smaller screens and one on mobile.
+Keep all links in the page flow. Preserve the shared paper/charcoal
+palette, serif destinations, compact serif category labels, and focus behavior.
+Keep the directory layout in the homepage stylesheet.
 
 ## Add pages or categories
 
@@ -63,10 +63,12 @@ The current eight groups hold 28 destinations. Me comes first, at the top left, 
 Links, and Accounts. Translations holds the translated works: Albatross Koukairoku, Black Sheep
 Town, and Omniscient Reader’s Viewpoint. In Mathematics, Erdős 1016 & Graph Theory stands for the three
 tours of the Erdős site and opens their list page. Riemann Hypothesis Notes opens the notes at `/notes/rh/`. Games includes the playable NDB Idle, authored Puzzles,
-Baba Is You, NGU Idle, Box Logic, the Better 1.12.2 Minecraft mod, and the Borderlands 2 Armory. Agents holds the guidance for agent work: MTL Guide, Style
-Library, Skills, and Site Theme. Tools keeps the solvers, Gazetteer, and Readers. Art comes last, at the
-bottom right, and holds AI Painting under one sweep of a brush. Category metadata
-is generated from the labels, not a fixed list of the original categories.
+Baba Is You, Pokémon Reborn, Omnifactory, NGU Idle, Box Logic, Better 1.12.2 and the Borderlands 2 Armory. Agents holds the guidance for agent work: MTL Guide, Style
+Library, Skills, and Site Theme. Tools keeps the solvers, Gazetteer, and Readers. Art comes last and holds AI Painting under one sweep of a brush.
+
+On wide screens, Games spans the last two rows. Data and Art sit below Mathematics and Agents.
+Keep keyboard and reading order in the authored JSON. Check the longest group at 1440px and 1024px after adding links.
+The generator uses the labels for category metadata.
 
 ## Skills page
 

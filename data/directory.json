@@ -16,26 +16,20 @@
     ]
   },
   {
+    "id": "tools", "label": "Tools", "mark": "asterisk",
+    "pages": [
+      { "id": "logical-solver", "label": "Logical Solvers", "href": "/logical-solver/" },
+      { "id": "gazetteer", "label": "Gazetteer", "href": "/gazetteer/" },
+      { "id": "readers", "label": "Readers", "href": "/readers/" }
+    ]
+  },
+  {
     "id": "mathematics", "label": "Mathematics", "mark": "continuum",
     "pages": [
       { "id": "erdos1016", "label": "Erdős 1016 & Graph Theory", "href": "/erdos1016/", "open": "/erdos1016/graph-theory/" },
       { "id": "ai-math", "label": "AI Math Results", "href": "/ai-math/" },
       { "id": "notes", "label": "Riemann Hypothesis Notes", "href": "/notes/", "open": "/notes/rh/" },
       { "id": "cookie-clicker", "label": "Cookie Clicker", "href": "/cookie-clicker/" }
-    ]
-  },
-  {
-    "id": "data", "label": "Data", "mark": "constellation",
-    "pages": [
-      { "id": "mystery-report", "label": "Mystery Consensus", "href": "/mystery-report/" }
-    ]
-  },
-  {
-    "id": "tools", "label": "Tools", "mark": "asterisk",
-    "pages": [
-      { "id": "logical-solver", "label": "Logical Solvers", "href": "/logical-solver/" },
-      { "id": "gazetteer", "label": "Gazetteer", "href": "/gazetteer/" },
-      { "id": "readers", "label": "Readers", "href": "/readers/" }
     ]
   },
   {
@@ -59,6 +53,12 @@
       { "id": "box-puzzles", "label": "Box Logic", "href": "/box-puzzles/" },
       { "id": "better-minecraft-1-12-2", "label": "Better 1.12.2", "href": "/better-minecraft-1-12-2/" },
       { "id": "bl2", "label": "Borderlands 2 Armory", "href": "/bl2/" }
+    ]
+  },
+  {
+    "id": "data", "label": "Data", "mark": "constellation",
+    "pages": [
+      { "id": "mystery-report", "label": "Mystery Consensus", "href": "/mystery-report/" }
     ]
   },
   {

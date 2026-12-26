@@ -225,7 +225,7 @@ test('Art comes last under one sweep of a brush and holds AI Painting', () => {
   assert.ok(!categories.find(category => category.id === 'agents').pages.some(page => page.id === 'ai-painting'));
   assert.match(index, /class="type-study study-stroke" aria-hidden="true"><svg class="stroke-study" aria-hidden="true" focusable="false"/);
   assert.match(index, /<li data-project="ai-painting"><a href="\/ai-painting\/">AI Painting<span class="link-point ui-link-arrow"/);
-  assert.equal(categories.length % 2, 0, 'two columns of categories end level');
+  assert.deepEqual(categories.slice(-3).map(group => group.id), ['games', 'data', 'art']);
 });
 
 test('Me comes first under an abstract mark and holds the personal pages', () => {
@@ -268,8 +268,8 @@ test('decorative studies keep their original font and fixed geometry', async () 
   assert.match(css, /\.intro-text \{[^}]*font: 1\.25rem\/1\.65 var\(--reading\);/);
   assert.match(css, /\.type-study \{[^}]*font-size: 16px;/);
   assert.match(css, /\.study-parentheses \.glyph \{ font-size: 128px;/);
-  assert.match(index, /assets\/styles\.css\?v=20261113-art/);
-  assert.match(index, /assets\/app\.js\?v=20261108-search/);
+  assert.match(index, /assets\/styles\.css\?v=20261225-atlas/);
+  assert.match(index, /assets\/app\.js\?v=20261225-filter/);
 });
 
 test('search opens directly under the search box, above the introduction', async () => {
@@ -278,7 +278,7 @@ test('search opens directly under the search box, above the introduction', async
   assert.match(body, /<\/span>\s*<\/div>\s*<section id="search-panel"[\s\S]*?<\/section>\s*<div class="site-intro">/, 'the filter and results follow the search box, not the introduction');
   assert.match(css, /\.search-panel \{ max-width: 58rem; margin: \.75rem 0 0; \}/);
   assert.doesNotMatch(css.match(/\.index-tools \{[^}]*\}/)[0], /margin/, 'the gap above the introduction belongs to the introduction');
-  assert.match(css, /\.site-intro \{[^}]*margin: clamp\(1rem, 5vh, 3rem\) 0 clamp\(1\.75rem, 5vh, 3rem\);/);
+  assert.match(css, /\.site-intro \{[^}]*margin: clamp\(\.75rem, 1\.7vh, 1\.5rem\) 0 clamp\(1\.25rem, 3vh, 2rem\);/);
 });
 
 test('the introduction covers the frame, indents its second paragraph and ends at one clear rule', async () => {
@@ -294,7 +294,7 @@ test('the introduction covers the frame, indents its second paragraph and ends a
   assert.match(index, /<span class="intro-keep">work-in-progress<\/span>/);
   assert.match(css, /\.atlas-rule \{[^}]*border-top: 1px solid var\(--ink\);/);
   assert.match(css, /\.atlas-category:nth-child\(-n \+ 2\) \{ border-top-color: transparent; \}/, 'the rule replaces the faint rules of the first row');
-  assert.match(css, /@media \(max-width: 38rem\) \{[\s\S]*?\.atlas-category:nth-child\(2\) \{ border-top-color: var\(--atlas-faint\); \}/, 'on one column the second category keeps its rule');
+  assert.match(css, /@container atlas \(max-width: 35\.99rem\) \{[\s\S]*?\.atlas-category:nth-child\(2\) \{ border-top-color: var\(--atlas-faint\); \}/, 'on one column the second category keeps its rule');
 });
 
 test('the home, Accounts and Skills pages have a complete link preview with a symbol card', async () => {
