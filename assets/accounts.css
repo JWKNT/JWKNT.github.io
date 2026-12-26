@@ -56,3 +56,14 @@
   .account-handle { font-size:.9375rem; color:var(--blue); }
   .account-site:is(:hover,:focus-visible)::after { border-color:var(--blue); }
 }
+.account-name { min-width:0; }
+.account-name small { display:none; }
+@media (min-width:38rem) {
+  .account-name small {
+    display:block;
+    margin-top:.15rem;
+    color:var(--muted-strong);
+    font:var(--text-ui)/1.35 var(--ui);
+  }
+  .account-handle { user-select:all; }
+}

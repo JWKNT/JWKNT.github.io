@@ -143,33 +143,17 @@ body { margin: 0; }
    text enlargement expands destination names without enlarging decoration. */
 .study-parentheses .glyph { font-size: 128px; top: -11.2px; }
 .study-parentheses .glyph-a { left: 0; transform: rotate(15deg); }
-.study-parentheses .glyph-b { left: 34.4px; transform: rotate(15deg); }
-.study-parentheses .glyph-c { left: 51.2px; color: var(--atlas-faint); transform: rotate(15deg); }
-.study-parentheses i { top: 3.3em; left: 3.2em; }
+.study-parentheses .glyph-b { left: 49px; transform: rotate(15deg); }
+.study-parentheses .glyph-c { left: 64px; color: var(--atlas-faint); transform: rotate(15deg); }
+.study-parentheses i { top: 6.2em; left: 5.8em; width:.6em; height:.6em; }
 .study-parentheses::after { content: ''; position: absolute; width: 6em; height: 1px; background: var(--atlas-faint); top: 6.85em; left: .4em; transform: rotate(-14deg); }
-.punctuation-study { position:absolute; width:7em; height:7em; top:.1em; left:.2em; }
-.study-echo { color:var(--atlas-faint); }
-.study-constellation i { top:3.55em; left:3.53em; }
-.study-asterisk i { top:6.05em; left:3.1em; }
+.type-study > svg:not(.parallel-lines) { position:absolute; width:7em; height:7em; top:.1em; left:.2em; }
+.study-echo { color:var(--atlas-faint); stroke-width:1.4; }
+.study-point { color:var(--atlas-accent); }
 .study-section .glyph { font-size: 132.8px; top: -9.6px; }
 .study-section .glyph-a { left: 16px; transform: rotate(-15deg); z-index: 1; }
 .study-section .glyph-b { left: 35.2px; color: var(--atlas-faint); transform: rotate(165deg); z-index: 0; }
 .study-section i { top: 6.8em; left: 5.8em; }
-.study-continuum .continuum-study { position: absolute; width: 7em; height: 7em; top: .1em; left: .2em; }
-.continuum-guide, .continuum-echo { color: var(--atlas-faint); }
-.study-chevrons i { top:3.25em; left:4.78em; }
-/* An open loop resolves into one straight stroke; the point marks its end. */
-.study-spiral .spiral-study { position: absolute; width: 7em; height: 7em; top: .1em; left: .2em; }
-.spiral-echo { color: var(--atlas-faint); }
-.study-spiral i { top: 1.28em; left: 6.89em; }
-/* Nested arches close around one point, as the ridges of a fingerprint do. */
-.study-whorl .whorl-study { position: absolute; width: 7em; height: 7em; top: .1em; left: .2em; }
-.whorl-echo { color: var(--atlas-faint); }
-.study-whorl i { top: 4.7em; left: 3.97em; }
-/* One sweep of a brush; the point marks where it lifts. */
-.study-stroke .stroke-study { position: absolute; width: 7em; height: 7em; top: .1em; left: .2em; }
-.stroke-echo { color: var(--atlas-faint); }
-.study-stroke i { top: 2.41em; left: 6.45em; }
 [hidden] { display: none !important; }
 
 /* The long Games list runs alongside the shorter final groups. Keep the
@@ -372,7 +356,7 @@ button.site-search > .search-label { display: none; }
   .search-excerpt mark { text-decoration:none; background:var(--mark); font-weight:inherit; }
 }
 
-.parallel-lines { position:absolute; width:2.4em; left:2.12em; top:2.43em; transform:rotate(15deg); }
+.parallel-lines { position:absolute; width:2.7em; left:1.55em; top:2.9em; color:var(--atlas-accent); transform:rotate(15deg); }
 @container atlas (min-width:67rem) {
   .directory .category-label { font-size:1.08rem; letter-spacing:.065em; }
   .directory .page-links a { text-wrap:pretty; }

@@ -40,7 +40,7 @@ h3.skills-index-label { margin-top: 1.4rem; }
 .skills-index a:target-current { border-left-color: var(--blue); color: var(--blue); font-weight: 700; }
 .skills-index a:hover { border-left-color: var(--ink); color: var(--ink); }
 
-.skills-list { grid-column: 2; min-width: 0; }
+.skills-list { grid-column: 2; min-width: 0; container: instructions / inline-size; }
 .skill { padding: 1.5rem 0 2.25rem; border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
 .skill:first-child { padding-top: 0; border-top: 0; }
 .skill:target { border-top-color: var(--blue); }
@@ -131,4 +131,24 @@ h3.skills-index-label { margin-top: 1.4rem; }
   .skills-index ol a { padding-block:.55rem; }
   .skills-index a:target-current { background:var(--surface-blue); }
   .skill-description { margin:1rem 0 1.35rem; text-wrap:pretty; }
+}
+
+/* Keep the purpose of the skill beside its instructions on wide displays. */
+@media screen and (min-width:76rem) {
+  .skills-shell { grid-template-columns:14rem minmax(0,1fr); column-gap:2.4rem; }
+}
+@container instructions (min-width:51rem) {
+  .skill { display:grid; grid-template-columns:minmax(0,1fr) 13.25rem; gap:1.2rem 2.2rem; align-items:start; }
+  .skill-header { grid-column:1/-1; }
+  .skill-body { grid-area:2 / 1; min-width:0; }
+  .skill-description {
+    grid-area:2 / 2;
+    margin:0;
+    font:1rem/1.55 var(--ui);
+    overflow-wrap:anywhere;
+  }
+}
+@container instructions (max-width:32rem) {
+  .skill-header { flex-wrap:wrap; }
+  .skill-body p { text-align:start; overflow-wrap:anywhere; }
 }
